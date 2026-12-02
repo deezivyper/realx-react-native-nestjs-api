@@ -48,7 +48,6 @@ export class AuthController {
     @Public()
     @Post('refresh')
     async refresh(@Body('refreshToken') refreshToken: string) {
-        console.log(refreshToken)
         return this.authService.refresh(refreshToken);
     }
     
