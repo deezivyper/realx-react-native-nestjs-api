@@ -325,7 +325,9 @@ export class AuthService {
         const user  = await this.usersService.findOneByEmail(dto.email)
       
         if(!user){
-            throw new NotFoundException('An activation email has been sent, if this account was registered')
+          return {
+                    message: 'If the account exists, a new activation link has been sent.',
+                };
         }
 
         if(user?.isEmailVerified){
