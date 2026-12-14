@@ -157,6 +157,10 @@ export class AuthService {
             throw new UnauthorizedException('Invalid Google token');
         }
 
+        if (!payload.email_verified) {
+            throw new UnauthorizedException('Google email is not verified');
+        }
+        
         if (!payload.sub || !payload.email) {
             throw new UnauthorizedException(
             'Google token is missing required information',
